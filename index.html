@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Val Flores</title>
+<meta name="claude:search" content="Loja virtual de floricultura premium com arranjos florais, flores naturais, vasos, folhagens e decoração para eventos. O visitante navega pelas categorias, busca produtos, adiciona ao carrinho, calcula o frete pelo CEP e finaliza um pedido de demonstração, ou pede orçamento de evento pelo WhatsApp. Visual editorial em verde escuro e off-white com fotografia floral, no estilo de um e-commerce de flores.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fcf8f5,#141915);--card:light-dark(#ffffff,#1c231e);--soft:light-dark(#f6ebe5,#232b25);
+--ink:light-dark(#1d2a22,#eee8df);--mute:light-dark(#5d645e,#b3b6ae);--line:light-dark(#ebe2db,#2e3830);
+--green:light-dark(#213527,#cfe3d2);--on-green:light-dark(#ffffff,#132018);--bar:#213527;
+--heroA:light-dark(#f6eee8,#1c221d);--heroB:light-dark(#ecded3,#262c25);--logo:light-dark(#3a2c22,#e6d7c6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;color:var(--green)}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #6f8f74;outline-offset:2px}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+html{scroll-padding-top:90px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* top bar + header */
+.top{background:var(--bar);color:#f3efe9;font-size:13px;text-align:center;padding:7px 16px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;align-items:center}
+.top svg.i{width:18px;height:18px}
+header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:24px;height:70px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--logo)}
+.logo svg{width:48px;height:44px}
+.logo b{white-space:nowrap;font:500 27px/1 "Cormorant Garamond",serif;letter-spacing:.14em;color:var(--ink)}
+nav{margin:0 auto;display:flex;gap:28px;font-size:14px}
+nav a,.dd>button{text-decoration:none;padding:24px 0 22px;border:0;background:none;border-bottom:2px solid transparent;display:flex;align-items:center;gap:4px}
+nav a.on{border-color:var(--green);font-weight:500}
+.dd{position:relative}
+.dd svg.i{width:14px;height:14px}
+.menu{position:absolute;top:100%;left:-16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;min-width:220px;box-shadow:0 18px 40px #0000001a;display:none}
+.dd.open .menu{display:block}
+.menu a{display:block;padding:10px 12px;border-radius:8px;border:0}
+.menu a:hover{background:var(--soft)}
+.acts{display:flex;gap:6px}
+.ib{width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;position:relative}
+.ib:hover{background:var(--soft)}
+.ib svg.i{width:24px;height:24px}
+.badge{position:absolute;top:4px;right:2px;background:var(--green);color:var(--on-green);font-size:11px;font-weight:600;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.burger{display:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 26px;border-radius:999px;border:1px solid var(--green);background:var(--green);color:var(--on-green);font-weight:500;font-size:15px;text-decoration:none}
+.btn.out{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.lt{background:#fff;color:#1d2a22;border-color:#fff;box-shadow:0 6px 20px #0000001a}
+.btn.sq{border-radius:4px;width:100%;font-size:14px;min-height:40px}
+.btn svg.i{width:19px;height:19px}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(100deg,var(--heroA) 0%,var(--heroB) 60%);overflow:hidden}
+.hero .ph{position:absolute;inset:0 0 0 auto;width:62%;background:url(img/hero.jpg) center/cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
+.hero .wrap{position:relative;min-height:380px;display:flex;flex-direction:column;justify-content:center;padding-top:44px;padding-bottom:70px}
+.kick{white-space:nowrap;font-size:12px;letter-spacing:.22em;color:var(--ink);display:flex;align-items:center;gap:14px;margin:0 0 18px;font-weight:500}
+.kick::after{content:"";width:56px;height:1px;background:currentColor;opacity:.5}
+.hero h1{font-size:clamp(40px,5.4vw,60px);max-width:620px;font-weight:500}
+.hero p:not(.kick){font-size:17px;max-width:380px;margin:22px 0 32px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:46px;fill:var(--bg)}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:-14px;position:relative}
+.cat{background:var(--soft);border:0;border-radius:10px;padding:8px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;transition:transform .2s,box-shadow .2s;box-shadow:0 2px 10px #00000008}
+.cat:hover{transform:translateY(-3px);box-shadow:0 12px 26px #0000001a}
+.cat img{width:100%;aspect-ratio:159/102;object-fit:cover;border-radius:6px;mix-blend-mode:multiply}
+:root[data-theme=dark] .cat img{mix-blend-mode:normal}
+.cat span{display:flex;align-items:center;gap:6px}
+.cat svg.i{width:15px;height:15px}
+
+/* sections */
+section.wrap{padding-top:52px}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sh h2{font-size:clamp(32px,3.6vw,40px);font-weight:500}
+.sh .kick{margin-bottom:10px}
+.lnk{font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px;background:none;border:0;border-bottom:1px solid currentColor;padding:2px 0}
+.lnk svg.i{width:16px;height:16px}
+
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.prod{position:relative;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 12px #00000008}
+.prod .pi{position:relative;aspect-ratio:259/213;background:var(--soft);border:0;padding:0;display:block;width:100%}
+.prod .pi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prod .pi img.ct{object-fit:contain;padding:10px;mix-blend-mode:multiply}
+:root[data-theme=dark] .prod .pi img.ct{mix-blend-mode:normal}
+.fav{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:#1d2a22;display:grid;place-items:center;box-shadow:0 2px 6px #0000001a}
+.fav svg.i{width:17px;height:17px}
+.fav.on svg{fill:#c4566a;stroke:#c4566a}
+.prod .pb{padding:14px 12px 12px;display:flex;flex-direction:column;flex:1}
+.prod h3{font:500 14px/1.3 Inter,sans-serif;color:var(--ink);cursor:pointer}
+.prod small{color:var(--mute);font-size:12px;margin:3px 0 10px}
+.prod .pr{font-weight:600;font-size:15px;margin:auto 0 10px}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 16px;min-height:40px;font-size:14px}
+.chip.on{background:var(--green);color:var(--on-green);border-color:var(--green)}
+.empty{padding:40px;text-align:center;color:var(--mute);grid-column:1/-1}
+
+/* event banner */
+.ev{margin:48px auto 0;max-width:1200px;border-radius:14px;overflow:hidden;position:relative;background:linear-gradient(90deg,var(--heroA),var(--heroB))}
+.ev .ph{position:absolute;inset:0 0 0 auto;width:55%;background:url(img/banner.jpg) center/cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
+.ev .in{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px 46px;flex-wrap:wrap}
+.ev .kick{font-size:11px;margin-bottom:8px}
+.ev h2{font-size:clamp(26px,3vw,33px);font-weight:500}
+.ev p{margin:8px 0 0;font-size:14px}
+
+/* benefits */
+.ben{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:40px 0 48px}
+.ben div{display:flex;align-items:center;justify-content:center;gap:18px;font-size:14px;line-height:1.35;padding:6px 12px}
+.ben div+div{border-left:1px solid var(--line)}
+.ben svg.i{width:38px;height:38px;stroke-width:1.3}
+
+/* pages */
+.view{display:none}.view.on{display:block}
+.page{padding-top:48px;padding-bottom:64px}
+.page h1{font-size:clamp(36px,4.6vw,50px);font-weight:500;margin-bottom:14px}
+.lead{font-size:17px;color:var(--mute);max-width:640px;margin:0 0 30px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.photo{border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:url(img/hero.jpg) center/cover}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:30px 0}
+.step{background:var(--soft);border-radius:10px;padding:18px}
+.step b{font:600 26px/1 "Cormorant Garamond",serif;color:var(--green);display:block;margin-bottom:6px}
+
+/* forms */
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fg .full{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500}
+input,select,textarea{font-size:16px;font-weight:400;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:11px 12px;min-height:44px;width:100%}
+textarea{min-height:100px;resize:vertical}
+input.bad{border-color:#c4566a}
+.note{font-size:13px;color:var(--mute)}
+.opt{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;font-weight:400;flex-direction:row}
+.opt input{width:auto;min-height:0}
+.opt:has(input:checked){border-color:var(--green);background:var(--soft)}
+
+/* checkout */
+.co{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.prog{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.prog span{font-size:13px;padding:6px 14px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.prog span.on{background:var(--green);color:var(--on-green)}
+.sum .li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sum .li img{width:52px;height:44px;object-fit:cover;border-radius:6px;background:var(--soft)}
+.tot{display:flex;justify-content:space-between;font-size:14px;padding:6px 0}
+.tot.big{font-size:18px;font-weight:600;border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
+.ok{text-align:center;padding:30px 10px}
+.ok .c{width:64px;height:64px;border-radius:50%;background:var(--green);color:var(--on-green);display:grid;place-items:center;margin:0 auto 16px}
+
+/* drawer + modal */
+.scrim{position:fixed;inset:0;background:#0007;z-index:50;display:none}
+.scrim.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:60;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:28px}
+.db{flex:1;overflow:auto;padding:8px 20px}
+.df{padding:18px 20px;border-top:1px solid var(--line);display:grid;gap:12px}
+.ci{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.ci img{width:70px;height:60px;object-fit:cover;border-radius:6px;background:var(--soft)}
+.ci h4{margin:0;font-size:14px;font-weight:500}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-top:6px}
+.qty button{width:34px;height:34px;border:0;background:none;font-size:18px}
+.qty span{min-width:22px;text-align:center;font-size:14px}
+.rm{border:0;background:none;color:var(--mute);font-size:12px;text-decoration:underline;padding:8px 0}
+.modal{position:fixed;z-index:70;inset:0;display:none;place-items:center;padding:16px}
+.modal.on{display:grid}
+.mb{background:var(--bg);border-radius:14px;max-width:860px;width:100%;max-height:92vh;overflow:auto;position:relative}
+.mb .x{position:absolute;top:10px;right:10px;background:var(--card)}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pd .img{background:var(--soft);aspect-ratio:1}
+.pd .img img{width:100%;height:100%;object-fit:cover}
+.pd .img img.ct{object-fit:contain;padding:30px;mix-blend-mode:multiply}
+.pd .tx{padding:34px 28px;display:flex;flex-direction:column;gap:14px}
+.pd h2{font-size:36px}
+.pd .pr{font-size:24px;font-weight:600}
+.search{padding:22px}
+.search input{font-size:18px}
+.sres{margin-top:14px;display:grid;gap:4px}
+.sres button{display:flex;gap:12px;align-items:center;text-align:left;border:0;background:none;padding:8px;border-radius:8px}
+.sres button:hover{background:var(--soft)}
+.sres img{width:52px;height:44px;object-fit:cover;border-radius:6px}
+
+.wa{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px #0003;text-decoration:none}
+.wa svg{width:30px;height:30px;fill:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);visibility:hidden;background:var(--green);color:var(--on-green);padding:12px 20px;border-radius:999px;font-size:14px;z-index:80;transition:transform .3s}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+
+footer{background:var(--bar);color:#e9e4dc;padding:48px 0 24px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+footer h4{font:500 13px/1 Inter,sans-serif;color:#fff;margin:0 0 14px;letter-spacing:.04em}
+footer a,footer button{display:block;color:#d9d3c9;text-decoration:none;background:none;border:0;padding:4px 0;text-align:left}
+footer .logo{color:#e6d7c6}footer .logo b{color:#fff}
+.legal{border-top:1px solid #ffffff22;margin-top:32px;padding-top:18px;font-size:12px;color:#b9b3a8;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:1000px){
+ nav{position:fixed;top:0;left:0;bottom:0;width:min(300px,85%);background:var(--bg);flex-direction:column;gap:0;padding:80px 24px;z-index:65;transform:translateX(-100%);transition:transform .3s;margin:0}
+ nav.on{transform:none}
+ nav a,.dd>button{padding:14px 0;border-bottom:1px solid var(--line);width:100%}
+ .menu{position:static;box-shadow:none;border:0;padding:0 0 0 12px}
+ .burger{display:grid}
+ .hd{gap:8px}.acts{margin-left:auto}
+ .cats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ben{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}
+ .ben div:nth-child(3){border-left:0}
+ .co,.two{grid-template-columns:minmax(0,1fr)}
+ .fgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+ .wrap{padding:0 16px}
+ .logo b{font-size:19px;letter-spacing:.1em}.logo svg{width:34px}.logo{gap:8px}.ib{width:40px}
+ .hero .ph{position:relative;width:100%;height:260px;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+ .hero .wrap{min-height:0;padding-top:4px;padding-bottom:64px}
+ .cats{gap:10px}
+ .grid{gap:12px}
+ .prod .pb{padding:10px}
+ .ev .ph{width:100%;opacity:.35}
+ .ev .in{padding:24px}
+ .ben{grid-template-columns:minmax(0,1fr)}
+ .ben div{justify-content:flex-start;border-left:0!important}
+ .fg,.steps,.pd{grid-template-columns:minmax(0,1fr)}
+ .fgrid{grid-template-columns:1fr}
+ .top span.sep{display:none}
+ .br{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="i-truck" viewBox="0 0 24 24"><path d="M1 5h13v11H1zM14 9h4l3 3v4h-7"/><circle cx="5.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></symbol>
+ <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21.5 7H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="18" cy="20.5" r="1.3"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.3-9.2C1.4 7.4 3.7 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.5 0 5.8 3.4 4.5 6.8C19.5 15.4 12 20 12 20z"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.5 20.5 5 16.3A8.5 8.5 0 1 1 8 19.2z"/><path d="M9 8.5c0 3.5 2.8 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1.2-.5-2.3-1.6-2.8-2.8l.8-1-1-2z"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v5.5c0 4.8 3.4 8.4 8 9.5 4.6-1.1 8-4.7 8-9.5V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+ <symbol id="i-head" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.2-2 2-5 2"/></symbol>
+ <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3 7.5 9 12 21l4.5-12L15 3"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+ <symbol id="logo" viewBox="0 0 48 44"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M24 34C19 27 19 14 24 4c5 10 5 23 0 30z"/><path d="M24 34c-7-3-12-12-12-22 8 4 12 13 12 22z"/><path d="M24 34c7-3 12-12 12-22-8 4-12 13-12 22z"/><path d="M24 34C15 34 7 28 3 20c9-1 17 5 21 14z"/><path d="M24 34c9 0 17-6 21-14-9-1-17 5-21 14z"/><path d="M24 34v8M24 38c-3-1-6 0-8 2M24 38c3-1 6 0 8 2"/></g></symbol>
+</svg>
+
+<div class="top"><svg class="i"><use href="#i-truck"/></svg><span>Entregamos em toda São Paulo</span><span class="sep">|</span><span>Atendimento personalizado via WhatsApp</span></div>
+
+<header>
+ <div class="wrap hd">
+  <button class="ib burger" id="burger" aria-label="Abrir menu"><svg class="i"><use href="#i-menu"/></svg></button>
+  <a class="logo" href="#inicio" aria-label="Val Flores, início"><svg><use href="#logo"/></svg><b>VAL FLORES</b></a>
+  <nav id="nav">
+   <a href="#inicio" data-v="inicio">Início</a>
+   <div class="dd" id="dd"><button id="ddb" aria-expanded="false">Produtos <svg class="i"><use href="#i-down"/></svg></button>
+    <div class="menu" id="ddm"></div></div>
+   <a href="#sobre" data-v="sobre">Sobre nós</a>
+   <a href="#eventos" data-v="eventos">Eventos</a>
+   <a href="#contato" data-v="contato">Fale conosco</a>
+  </nav>
+  <div class="acts">
+   <button class="ib" id="bSearch" aria-label="Pesquisar"><svg class="i"><use href="#i-search"/></svg></button>
+   <button class="ib" id="bUser" aria-label="Minha conta"><svg class="i"><use href="#i-user"/></svg></button>
+   <button class="ib" id="bCart" aria-label="Carrinho"><svg class="i"><use href="#i-cart"/></svg><span class="badge" id="badge">0</span></button>
+  </div>
+ </div>
+</header>
+
+<main>
+<!-- INÍCIO -->
+<div class="view" id="v-inicio">
+ <div class="hero">
+  <div class="ph" role="img" aria-label="Arranjo de rosas e hortênsias em vaso de vidro"></div>
+  <div class="wrap">
+   <p class="kick">FLORES QUE TRANSFORMAM</p>
+   <h1>Seu parceiro floral <br class="br">para projetos e eventos.</h1>
+   <p>Arranjos, vasos e toda a beleza das flores para tornar seus momentos ainda mais especiais.</p>
+   <div class="row">
+    <a class="btn" href="#produtos">Comprar agora <svg class="i"><use href="#i-arrow"/></svg></a>
+    <a class="btn out wa-link" href="#" target="_blank" rel="noopener">Falar com a Val <svg class="i"><use href="#i-wa"/></svg></a>
+   </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0 46V20C300 34 520 40 760 36c180-3 320-16 440-36v46z"/></svg>
+ </div>
+
+ <div class="wrap"><div class="cats" id="cats"></div></div>
+
+ <section class="wrap">
+  <div class="sh"><div><p class="kick">NOSSOS PRODUTOS</p><h2>Beleza em cada detalhe</h2></div>
+   <a class="lnk" href="#produtos">Ver todos os produtos <svg class="i"><use href="#i-arrow"/></svg></a></div>
+  <div class="grid" id="featured"></div>
+ </section>
+
+ <div class="wrap" style="padding:0 20px"><div class="ev">
+  <div class="ph"></div>
+  <div class="in">
+   <div><p class="kick">PARA EVENTOS ESPECIAIS</p><h2>Transforme seu evento com a beleza das flores</h2><p>Casamentos, eventos corporativos, festas e muito mais.</p></div>
+   <button class="btn lt" data-quote>Solicitar orçamento <svg class="i"><use href="#i-arrow"/></svg></button>
+  </div>
+ </div></div>
+
+ <div class="wrap ben">
+  <div><svg class="i"><use href="#i-shield"/></svg><span>Compra segura<br>e confiável</span></div>
+  <div><svg class="i"><use href="#i-truck"/></svg><span>Entrega para<br>todo o Brasil</span></div>
+  <div><svg class="i"><use href="#i-head"/></svg><span>Atendimento<br>especializado</span></div>
+  <div><svg class="i"><use href="#i-gem"/></svg><span>Qualidade premium<br>em cada detalhe</span></div>
+ </div>
+</div>
+
+<!-- PRODUTOS -->
+<div class="view" id="v-produtos"><div class="wrap page">
+ <p class="kick">CATÁLOGO</p>
+ <h1>Todos os produtos</h1>
+ <p class="lead">Escolha por categoria e monte seu pedido. Cada peça é preparada sob encomenda, com flores compradas para o seu pedido.</p>
+ <div class="filters" id="filters"></div>
+ <div class="grid" id="catalog"></div>
+</div></div>
+
+<!-- SOBRE -->
+<div class="view" id="v-sobre"><div class="wrap page"><div class="two">
+ <div><p class="kick">SOBRE NÓS</p><h1>Flores escolhidas uma a uma, para cada pedido.</h1>
+  <p class="lead">A Val Flores cria arranjos, vasos e decorações florais para casas, empresas e eventos em São Paulo. Trabalhamos sob encomenda: você faz o pedido e nós compramos as flores mais frescas para ele.</p>
+  <div class="steps">
+   <div class="step"><b>Pedido</b>Você escolhe os produtos e a data de entrega.</div>
+   <div class="step"><b>Compra</b>Selecionamos as flores para o seu pedido.</div>
+   <div class="step"><b>Entrega</b>Montamos e levamos até o endereço.</div>
+  </div>
+  <a class="btn" href="#produtos">Ver produtos <svg class="i"><use href="#i-arrow"/></svg></a></div>
+ <div class="photo" role="img" aria-label="Arranjo floral Val Flores"></div>
+</div></div></div>
+
+<!-- EVENTOS -->
+<div class="view" id="v-eventos"><div class="wrap page"><div class="two">
+ <div><p class="kick">EVENTOS</p><h1>Flores para casamentos, empresas e festas.</h1>
+  <p class="lead">Conte como será o seu evento e a Val prepara um orçamento sob medida. Decoradores e profissionais têm um portal próprio para enviar pedidos da semana.</p>
+  <div class="steps">
+   <div class="step"><b>Briefing</b>Data, local, estilo e cores.</div>
+   <div class="step"><b>Orçamento</b>Proposta com itens e valores.</div>
+   <div class="step"><b>Montagem</b>Entrega e montagem no local.</div>
+  </div>
+  <button class="btn out" id="bB2B">Sou decorador: portal B2B <svg class="i"><use href="#i-arrow"/></svg></button></div>
+ <form class="box" id="fQuote">
+  <h2 style="font-size:28px;margin-bottom:16px">Solicitar orçamento</h2>
+  <div class="fg">
+   <label class="full">Nome<input id="q-nome" required autocomplete="name"></label>
+   <label>Tipo de evento<select id="q-tipo"><option>Casamento</option><option>Evento corporativo</option><option>Festa particular</option><option>Aniversário</option><option>Decoração residencial</option><option>Outro</option></select></label>
+   <label>Data do evento<input id="q-data" type="date" required></label>
+   <label class="full">Local do evento<input id="q-local" placeholder="Endereço ou bairro"></label>
+   <label class="full">Detalhes<textarea id="q-det" placeholder="Estilo, cores, quantidade de mesas, flores preferidas"></textarea></label>
+  </div>
+  <div class="nav2"><span class="note">O pedido abre no WhatsApp com tudo preenchido.</span><button class="btn">Enviar pelo WhatsApp <svg class="i"><use href="#i-wa"/></svg></button></div>
+ </form>
+</div></div></div>
+
+<!-- CONTATO -->
+<div class="view" id="v-contato"><div class="wrap page"><div class="two">
+ <div><p class="kick">FALE CONOSCO</p><h1>Tire suas dúvidas com a Val.</h1>
+  <p class="lead">Atendimento pelo WhatsApp, de segunda a sábado. Para pedidos de eventos, use o formulário de orçamento.</p>
+  <a class="btn wa-link" href="#" target="_blank" rel="noopener">Chamar no WhatsApp <svg class="i"><use href="#i-wa"/></svg></a>
+  <p class="note" style="margin-top:14px">WhatsApp: +55 11 95789-6445</p></div>
+ <form class="box" id="fContact">
+  <div class="fg">
+   <label>Nome<input id="c-nome" required autocomplete="name"></label>
+   <label>Telefone<input id="c-tel" type="tel" autocomplete="tel"></label>
+   <label class="full">Mensagem<textarea id="c-msg" required></textarea></label>
+  </div>
+  <div class="nav2"><span></span><button class="btn">Enviar pelo WhatsApp <svg class="i"><use href="#i-wa"/></svg></button></div>
+ </form>
+</div></div></div>
+
+<!-- CHECKOUT -->
+<div class="view" id="v-checkout"><div class="wrap page">
+ <h1>Finalizar pedido</h1>
+ <div class="co">
+  <div class="box" id="coBox">
+   <div class="prog" id="prog"><span>1. Seus dados</span><span>2. Entrega</span><span>3. Pagamento</span></div>
+   <div data-s="0">
+    <div class="fg">
+     <label class="full">Nome completo<input id="k-nome" autocomplete="name"></label>
+     <label>E-mail<input id="k-email" type="email" autocomplete="email"></label>
+     <label>Telefone / WhatsApp<input id="k-tel" type="tel" autocomplete="tel" placeholder="(11) 90000-0000"></label>
+    </div>
+   </div>
+   <div data-s="1" hidden>
+    <div class="fg">
+     <label>CEP<input id="k-cep" inputmode="numeric" placeholder="00000-000" autocomplete="postal-code"></label>
+     <label>Data de entrega<input id="k-data" type="date"></label>
+     <label class="full">Endereço<input id="k-end" autocomplete="street-address"></label>
+     <label>Número<input id="k-num"></label>
+     <label>Complemento<input id="k-comp"></label>
+     <label class="full">Quem vai receber<input id="k-rec"></label>
+    </div>
+    <p class="note" id="freteInfo" style="margin:14px 0 0">Digite o CEP para calcular o frete.</p>
+   </div>
+   <div data-s="2" hidden>
+    <div style="display:grid;gap:10px">
+     <label class="opt"><input type="radio" name="pg" id="pg-pix" value="Pix" checked> Pix (aprovação imediata)</label>
+     <label class="opt"><input type="radio" name="pg" id="pg-cartao" value="Cartão de crédito"> Cartão de crédito em até 3x</label>
+     <label class="opt"><input type="radio" name="pg" id="pg-boleto" value="Boleto"> Boleto bancário</label>
+    </div>
+    <p class="note" style="margin-top:14px">Nesta prévia o pagamento não é cobrado. Na loja final, o pagamento é feito pelo checkout seguro da Tray.</p>
+   </div>
+   <div class="nav2"><button class="btn out" id="kBack">Voltar</button><button class="btn" id="kNext">Continuar <svg class="i"><use href="#i-arrow"/></svg></button></div>
+  </div>
+  <div class="box ok" id="coOk" hidden>
+   <div class="c"><svg class="i" style="width:30px;height:30px"><use href="#i-check"/></svg></div>
+   <h2 style="font-size:34px">Pedido recebido!</h2>
+   <p id="okTx" class="lead" style="margin:12px auto 20px"></p>
+   <div class="row" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" id="okWa" target="_blank" rel="noopener" href="#">Enviar resumo no WhatsApp <svg class="i"><use href="#i-wa"/></svg></a><a class="btn out" href="#inicio">Voltar à loja</a></div>
+  </div>
+  <aside class="box sum"><h2 style="font-size:26px;margin-bottom:8px">Resumo</h2><div id="sumList"></div>
+   <div class="tot"><span>Subtotal</span><span id="sSub"></span></div>
+   <div class="tot"><span>Frete</span><span id="sFrete">a calcular</span></div>
+   <div class="tot big"><span>Total</span><span id="sTot"></span></div></aside>
+ </div>
+</div></div>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fgrid">
+   <div><a class="logo" href="#inicio"><svg><use href="#logo"/></svg><b>VAL FLORES</b></a><p style="margin:14px 0 0;max-width:280px;color:#cfc8bd">Arranjos, vasos e decoração floral para casas, empresas e eventos em São Paulo.</p></div>
+   <div><h4>Loja</h4><div id="fcats"></div></div>
+   <div><h4>Institucional</h4><a href="#sobre">Sobre nós</a><a href="#eventos">Eventos</a><a href="#contato">Fale conosco</a><button id="bB2B2">Portal do decorador</button></div>
+   <div><h4>Atendimento</h4><a class="wa-link" href="#" target="_blank" rel="noopener">WhatsApp</a><span style="display:block;padding:4px 0;color:#d9d3c9">Seg a sáb, 8h às 18h</span></div>
+  </div>
+  <div class="legal"><span>© Val Flores</span><span>Prévia demonstrativa: preços, frete e pagamento ilustrativos.</span></div>
+ </div>
+</footer>
+
+<a class="wa wa-link" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.5-.3z"/></svg></a>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Carrinho">
+ <div class="dh"><h2>Seu carrinho</h2><button class="ib" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
+ <div class="db" id="cartList"></div>
+ <div class="df"><div class="tot big" style="border:0;margin:0;padding:0"><span>Subtotal</span><span id="cSub">R$ 0,00</span></div><span class="note">Frete calculado no checkout pelo CEP.</span><a class="btn" href="#checkout" id="goCo">Finalizar compra <svg class="i"><use href="#i-arrow"/></svg></a></div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mb" id="mbody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const WA='https://wa.me/5511957896445';
+const CATS=[
+ {k:'arranjos',n:'Arranjos Florais',img:'img/cat1.jpg'},
+ {k:'flores',n:'Flores Naturais',img:'img/cat2.jpg'},
+ {k:'vasos',n:'Vasos',img:'img/cat3.jpg'},
+ {k:'folhagens',n:'Folhagens',img:'img/cat4.jpg'},
+ {k:'decoracao',n:'Decoração',img:'img/cat5.jpg'},
+ {k:'todos',n:'Todos os produtos',img:'img/cat6.jpg'}];
+const P=[
+ {id:'lirios',n:'Arranjo de Lírios Brancos',s:'Elegância e sofisticação',p:289.9,c:'arranjos',img:'img/p1.jpg',d:'Lírios brancos frescos em vaso de vidro cilíndrico. Ideal para presentear ou decorar salas e recepções.'},
+ {id:'rosas',n:'Arranjo de Rosas Premium',s:'Beleza que encanta',p:249.9,c:'arranjos',img:'img/p2.jpg',d:'Rosas em tons de rosa montadas em vaso de vidro bojudo, com acabamento de folhagens.'},
+ {id:'orquideas',n:'Orquídeas em Vaso',s:'Delicadeza e requinte',p:399.9,c:'vasos',img:'img/p3.jpg',d:'Orquídeas phalaenopsis brancas com várias hastes, em vaso de vidro.'},
+ {id:'folhagem',n:'Folhagem Decorativa',s:'Verde que inspira',p:119.9,c:'folhagens',img:'img/p4.jpg',d:'Samambaia volumosa em cachepô de fibra natural, perfeita para ambientes internos.'},
+ {id:'buque',n:'Buquê Romântico',s:'Rosas e flores do campo',p:219.9,c:'arranjos',img:'img/cat1.jpg',ct:1,d:'Mix de rosas, mosquitinho e flores do campo em vaso de vidro.'},
+ {id:'pink',n:'Rosas Pink',s:'Maço com 12 hastes',p:159.9,c:'flores',img:'img/cat2.jpg',ct:1,d:'Doze rosas pink colombianas, entregues em vaso de vidro.'},
+ {id:'ceramica',n:'Vaso de Cerâmica com Ramos',s:'Toque natural',p:139.9,c:'vasos',img:'img/cat3.jpg',ct:1,d:'Vaso de cerâmica off-white com ramos verdes. Fica lindo em aparadores.'},
+ {id:'samambaia',n:'Samambaia Plumosa',s:'Folhagem viva',p:99.9,c:'folhagens',img:'img/cat4.jpg',ct:1,d:'Folhagem natural em vaso branco, fácil de cuidar.'},
+ {id:'lanternas',n:'Kit Lanternas Douradas',s:'Par com velas',p:189.9,c:'decoracao',img:'img/cat5.jpg',ct:1,d:'Duas lanternas douradas com velas, para mesas e cerimônias.'},
+ {id:'mini',n:'Mini Arranjo em Vidro',s:'Para mesas e lembranças',p:79.9,c:'decoracao',img:'img/cat6.jpg',ct:1,d:'Pequeno arranjo de folhagens em vidro transparente, ótimo para centros de mesa.'}];
+const FRETE=[ // tabela de frete demonstrativa por faixa de CEP
+ {a:1000000,b:5999999,n:'São Paulo capital',v:25},
+ {a:6000000,b:9999999,n:'Grande São Paulo',v:40},
+ {a:11000000,b:19999999,n:'Interior e litoral de SP',v:65}];
+const $=i=>document.getElementById(i);
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let cart=load('vf-cart',{}),favs=load('vf-favs',[]),filter='todos',step=0,frete=null;
+
+document.querySelectorAll('.wa-link').forEach(a=>a.href=WA+'?text='+encodeURIComponent('Val, gostaria de fazer um pedido especial e personalizado.'));
+
+function card(p){
+ return `<article class="prod"><button class="pi" data-open="${p.id}" aria-label="Ver ${esc(p.n)}"><img src="${p.img}" alt="${esc(p.n)}" class="${p.ct?'ct':''}" loading="lazy"></button>
+ <button class="fav ${favs.includes(p.id)?'on':''}" data-fav="${p.id}" aria-label="Favoritar">${ico('heart')}</button>
+ <div class="pb"><h3 data-open="${p.id}">${esc(p.n)}</h3><small>${esc(p.s)}</small><div class="pr">${brl(p.p)}</div>
+ <button class="btn sq" data-add="${p.id}">${ico('cart')} Adicionar ao carrinho</button></div></article>`;
+}
+function renderGrids(){
+ const f=g=>g.map(card).join('');
+ $('featured').innerHTML=f(P.slice(0,4));
+ const list=filter==='todos'?P:P.filter(p=>p.c===filter);
+ $('catalog').innerHTML=list.length?f(list):'<p class="empty">Nenhum produto nesta categoria.</p>';
+ $('filters').innerHTML=CATS.map(c=>`<button class="chip ${c.k===filter?'on':''}" data-f="${c.k}">${c.k==='todos'?'Todos':c.n}</button>`).join('');
+}
+$('cats').innerHTML=CATS.map(c=>`<button class="cat" data-cat="${c.k}"><img src="${c.img}" alt=""><span>${c.n}${c.k==='todos'?ico('arrow'):''}</span></button>`).join('');
+$('ddm').innerHTML=CATS.map(c=>`<a href="#produtos" data-cat="${c.k}">${c.n}</a>`).join('');
+$('fcats').innerHTML=CATS.map(c=>`<a href="#produtos" data-cat="${c.k}">${c.n}</a>`).join('');
+
+/* cart */
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const sub=()=>Object.entries(cart).reduce((t,[id,q])=>t+(P.find(p=>p.id===id)?.p||0)*q,0);
+function renderCart(){
+ Object.keys(cart).forEach(id=>{if(!P.find(p=>p.id===id)||cart[id]<1)delete cart[id]});
+ save('vf-cart',cart);
+ $('badge').textContent=count();
+ const items=Object.entries(cart).map(([id,q])=>({...P.find(p=>p.id===id),q}));
+ $('cartList').innerHTML=items.length?items.map(i=>`<div class="ci"><img src="${i.img}" alt=""><div><h4>${esc(i.n)}</h4><div class="note">${brl(i.p)}</div>
+  <div class="qty"><button data-q="${i.id}" data-d="-1" aria-label="Diminuir">−</button><span>${i.q}</span><button data-q="${i.id}" data-d="1" aria-label="Aumentar">+</button></div></div>
+  <div style="text-align:right"><b style="font-size:14px">${brl(i.p*i.q)}</b><br><button class="rm" data-rm="${i.id}">Remover</button></div></div>`).join('')
+  :'<p class="empty" style="padding:60px 0">Seu carrinho está vazio.<br><br><a class="btn" href="#produtos" data-close>Ver produtos</a></p>';
+ $('cSub').textContent=brl(sub());
+ $('goCo').style.display=items.length?'':'none';
+ $('sumList').innerHTML=items.map(i=>`<div class="li"><img src="${i.img}" alt=""><span style="flex:1">${i.q}× ${esc(i.n)}</span><b>${brl(i.p*i.q)}</b></div>`).join('')||'<p class="note">Carrinho vazio.</p>';
+ $('sSub').textContent=brl(sub());
+ $('sFrete').textContent=frete?brl(frete.v):'a calcular';
+ $('sTot').textContent=brl(sub()+(frete?frete.v:0));
+}
+const add=(id,q=1)=>{cart[id]=(cart[id]||0)+q;renderCart();toast('Adicionado ao carrinho');};
+
+/* overlays */
+const openDrawer=()=>{$('drawer').classList.add('on');$('scrim').classList.add('on')};
+function closeAll(){['drawer','scrim','modal','nav'].forEach(i=>$(i).classList.remove('on'));$('dd').classList.remove('open')}
+function modal(html){$('mbody').innerHTML=`<button class="ib x" data-close aria-label="Fechar">${ico('x')}</button>`+html;$('modal').classList.add('on');$('scrim').classList.add('on')}
+function product(id){const p=P.find(x=>x.id===id);modal(`<div class="pd"><div class="img"><img src="${p.img}" class="${p.ct?'ct':''}" alt="${esc(p.n)}"></div><div class="tx"><p class="kick" style="margin:0">${esc(CATS.find(c=>c.k===p.c).n.toUpperCase())}</p><h2>${esc(p.n)}</h2><p style="margin:0;color:var(--mute)">${esc(p.d)}</p><div class="pr">${brl(p.p)}</div>
+ <div class="qty" style="align-self:flex-start"><button id="mq-" aria-label="Diminuir">−</button><span id="mq">1</span><button id="mq+" aria-label="Aumentar">+</button></div>
+ <button class="btn" id="madd">${ico('cart')} Adicionar ao carrinho</button><p class="note" style="margin:0">Produto sob encomenda. Escolha a data de entrega no checkout.</p></div></div>`);
+ let q=1;$('mq-').onclick=()=>{q=Math.max(1,q-1);$('mq').textContent=q};$('mq+').onclick=()=>{q++;$('mq').textContent=q};$('madd').onclick=()=>{add(p.id,q);closeAll();openDrawer()};}
+function search(){modal(`<div class="search"><h2 style="font-size:28px;margin-bottom:12px">Buscar produtos</h2><input id="sq" placeholder="Rosas, orquídeas, vasos…" autocomplete="off"><div class="sres" id="sres"></div></div>`);
+ const r=()=>{const t=$('sq').value.trim().toLowerCase();const l=P.filter(p=>(p.n+' '+p.s+' '+p.d).toLowerCase().includes(t));$('sres').innerHTML=l.map(p=>`<button data-open="${p.id}"><img src="${p.img}" alt=""><span><b style="font-weight:500">${esc(p.n)}</b><br><span class="note">${brl(p.p)}</span></span></button>`).join('')||'<p class="note">Nenhum produto encontrado.</p>'};
+ $('sq').oninput=r;r();setTimeout(()=>$('sq').focus(),50);}
+function account(){modal(`<div class="search" style="max-width:460px;margin:auto"><h2 style="font-size:30px;margin-bottom:6px">Minha conta</h2><p class="note" style="margin:0 0 16px">Acompanhe seus pedidos ou acesse o portal B2B.</p>
+ <form id="fLogin" style="display:grid;gap:12px"><label>E-mail<input type="email" required autocomplete="email"></label><label>Senha<input type="password" required autocomplete="current-password"></label><button class="btn">Entrar</button></form>
+ <hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><button class="btn out" style="width:100%" data-b2b>Sou decorador: portal B2B</button></div>`);
+ $('fLogin').onsubmit=e=>{e.preventDefault();closeAll();toast('Login demonstrativo: a conta real vem com a Tray.')};}
+function b2b(){modal(`<div class="search" style="max-width:520px;margin:auto"><p class="kick">PORTAL B2B</p><h2 style="font-size:32px;margin-bottom:10px">Portal do decorador</h2><p style="color:var(--mute);margin:0 0 16px">Decoradores se cadastram com CNPJ e enviam os pedidos da semana com itens, data e endereço do evento. O portal está em desenvolvimento e será ligado a esta loja.</p><a class="btn" href="#eventos" data-close>Solicitar orçamento de evento</a></div>`)}
+let tt;function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2200)}
+
+/* routing */
+const VIEWS=['inicio','produtos','sobre','eventos','contato','checkout'];
+function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='inicio';
+ if(v==='checkout'&&!count()){v='produtos'}
+ document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+ document.querySelectorAll('nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+ $('ddb').style.borderColor=v==='produtos'?'var(--green)':'';
+ closeAll();if(v==='checkout')setStep(0);window.scrollTo(0,0);}
+addEventListener('hashchange',route);
+
+/* checkout */
+function setStep(s){step=s;document.querySelectorAll('[data-s]').forEach(e=>e.hidden=+e.dataset.s!==s);
+ [...$('prog').children].forEach((e,i)=>e.classList.toggle('on',i<=s));
+ $('kBack').style.visibility=s?'visible':'hidden';$('kNext').innerHTML=s===2?'Confirmar pedido '+ico('check'):'Continuar '+ico('arrow');
+ $('coBox').hidden=false;$('coOk').hidden=true;}
+function calcFrete(){const c=+$('k-cep').value.replace(/\D/g,'');const ok=String(c).length>=7&&$('k-cep').value.replace(/\D/g,'').length===8;
+ frete=ok?FRETE.find(f=>c>=f.a&&c<=f.b)||null:null;
+ $('freteInfo').textContent=!ok?'Digite o CEP para calcular o frete.':frete?`Frete ${frete.n}: ${brl(frete.v)}`:'Fora da área de entrega padrão: a Val confirma o frete pelo WhatsApp.';
+ renderCart();}
+$('k-cep').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=v.length>5?v.slice(0,5)+'-'+v.slice(5):v;calcFrete()});
+function need(ids){let ok=true;ids.forEach(i=>{const e=$(i),bad=!e.value.trim()||(e.type==='email'&&!e.checkValidity());e.classList.toggle('bad',bad);if(bad)ok=false});if(!ok)toast('Preencha os campos destacados');return ok}
+$('kBack').onclick=()=>setStep(step-1);
+$('kNext').onclick=()=>{
+ if(step===0&&!need(['k-nome','k-email','k-tel']))return;
+ if(step===1&&!need(['k-cep','k-data','k-end','k-num']))return;
+ if(step<2)return setStep(step+1);
+ const n='VF'+Date.now().toString().slice(-6),pg=document.querySelector('[name=pg]:checked').value;
+ const items=Object.entries(cart).map(([id,q])=>`${q}x ${P.find(p=>p.id===id).n}`).join('\n');
+ const msg=`Olá, Val! Pedido ${n}\n${items}\nTotal: ${brl(sub()+(frete?frete.v:0))}\nEntrega: ${$('k-data').value.split('-').reverse().join('/')} em ${$('k-end').value}, ${$('k-num').value}\nPagamento: ${pg}\nNome: ${$('k-nome').value}`;
+ $('okTx').textContent=`Pedido ${n} registrado para ${$('k-data').value.split('-').reverse().join('/')}. Pagamento escolhido: ${pg}. Esta é uma simulação: nenhum valor foi cobrado.`;
+ $('okWa').href=WA+'?text='+encodeURIComponent(msg);
+ $('coBox').hidden=true;$('coOk').hidden=false;cart={};frete=null;renderCart();
+ ['k-cep','k-data','k-end','k-num','k-comp','k-rec'].forEach(i=>$(i).value='');
+};
+{const d=new Date();d.setDate(d.getDate()+2);const iso=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;$('k-data').min=iso;$('q-data').min=iso;}
+
+$('fQuote').onsubmit=e=>{e.preventDefault();const m=`Olá, Val! Gostaria de um orçamento.\nNome: ${$('q-nome').value}\nEvento: ${$('q-tipo').value}\nData: ${$('q-data').value.split('-').reverse().join('/')}\nLocal: ${$('q-local').value}\nDetalhes: ${$('q-det').value}`;
+ const a=document.createElement('a');a.href=WA+'?text='+encodeURIComponent(m);a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();e.target.reset();toast('Abrindo o WhatsApp…')};
+$('fContact').onsubmit=e=>{e.preventDefault();const m=`Olá, Val! Sou ${$('c-nome').value} (${$('c-tel').value}).\n${$('c-msg').value}`;
+ const a=document.createElement('a');a.href=WA+'?text='+encodeURIComponent(m);a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();e.target.reset();toast('Abrindo o WhatsApp…')};
+
+/* clicks */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a');if(!t)return;
+ const d=t.dataset;
+ if(d.add){add(d.add);return}
+ if(d.open){product(d.open);return}
+ if(d.fav){favs=favs.includes(d.fav)?favs.filter(x=>x!==d.fav):[...favs,d.fav];save('vf-favs',favs);document.querySelectorAll(`[data-fav="${d.fav}"]`).forEach(b=>b.classList.toggle('on'));toast(favs.includes(d.fav)?'Salvo nos favoritos':'Removido dos favoritos');return}
+ if(d.cat){filter=d.cat;renderGrids();if(location.hash!=='#produtos'){location.hash='produtos'}else route();e.preventDefault();return}
+ if(d.f){filter=d.f;renderGrids();return}
+ if(d.q){cart[d.q]=(cart[d.q]||0)+ +d.d;renderCart();return}
+ if(d.rm){delete cart[d.rm];renderCart();return}
+ if('quote' in d){location.hash='eventos';setTimeout(()=>$('q-nome').focus(),60);return}
+ if('b2b' in d){b2b();return}
+ if('close' in d){closeAll()}
+});
+$('bCart').onclick=openDrawer;$('bSearch').onclick=search;$('bUser').onclick=account;$('bB2B').onclick=b2b;$('bB2B2').onclick=b2b;
+$('scrim').onclick=closeAll;$('modal').onclick=e=>{if(e.target.id==='modal')closeAll()};
+$('ddb').onclick=e=>{e.stopPropagation();const o=$('dd').classList.toggle('open');$('ddb').setAttribute('aria-expanded',o)};
+document.addEventListener('click',e=>{if(!e.target.closest('#dd'))$('dd').classList.remove('open')},true);
+$('burger').onclick=()=>{$('nav').classList.add('on');$('scrim').classList.add('on')};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+
+renderGrids();renderCart();route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
