@@ -10,10 +10,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;
---bg:light-dark(#fcf8f5,#141915);--card:light-dark(#ffffff,#1c231e);--soft:light-dark(#f6ebe5,#232b25);
---ink:light-dark(#1d2a22,#eee8df);--mute:light-dark(#5d645e,#b3b6ae);--line:light-dark(#ebe2db,#2e3830);
---green:light-dark(#213527,#cfe3d2);--on-green:light-dark(#ffffff,#132018);--bar:#213527;
---heroA:light-dark(#f6eee8,#1c221d);--heroB:light-dark(#ecded3,#262c25);--logo:light-dark(#3a2c22,#e6d7c6)}
+--bg:#fcf8f5;--card:#ffffff;--soft:#f6ebe5;
+--ink:#1d2a22;--mute:#5d645e;--line:#ebe2db;
+--green:#213527;--on-green:#ffffff;--bar:#213527;
+--heroA:#f6eee8;--heroB:#ecded3;--logo:#3a2c22}
 :root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -62,7 +62,7 @@ body.nav-open header{z-index:66}
 
 /* hero */
 .hero{position:relative;background:linear-gradient(100deg,var(--heroA) 0%,var(--heroB) 60%);overflow:hidden}
-.hero .ph{position:absolute;inset:0 0 0 auto;width:62%;background:url(img/hero.jpg) center/cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
+.hero .ph{position:absolute;inset:0 0 0 auto;width:calc(100% - max(24px,50% - 596px) - 520px);background:url(img/hero.jpg) center/cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
 .hero .wrap{position:relative;min-height:380px;display:flex;flex-direction:column;justify-content:center;padding-top:44px;padding-bottom:70px}
 .kick{white-space:nowrap;font-size:12px;letter-spacing:.22em;color:var(--ink);display:flex;align-items:center;gap:14px;margin:0 0 18px;font-weight:500}
 .kick::after{content:"";width:56px;height:1px;background:currentColor;opacity:.5}
@@ -203,6 +203,9 @@ footer .logo{color:#e6d7c6}footer .logo b{color:#fff}
 .legal{border-top:1px solid #ffffff22;margin-top:32px;padding-top:18px;font-size:12px;color:#b9b3a8;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 @media(max-width:1000px){
+ .hero .ph{position:relative;width:100%;height:clamp(260px,48vw,420px);-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+ .hero .wrap{min-height:0;padding-top:4px;padding-bottom:64px}
+ .ev .ph{width:100%;opacity:.35}
  nav{position:fixed;top:0;left:0;bottom:0;width:min(300px,85%);background:var(--bg);flex-direction:column;gap:0;padding:80px 24px;z-index:65;transform:translateX(-100%);transition:transform .3s;margin:0}
  nav.on{transform:none}
  nav a,.dd>button{padding:14px 0;border-bottom:1px solid var(--line);width:100%}
@@ -221,12 +224,9 @@ footer .logo{color:#e6d7c6}footer .logo b{color:#fff}
 @media(max-width:640px){
  .wrap{padding:0 16px}
  .logo b{font-size:19px;letter-spacing:.1em}.logo svg{width:34px}.logo{gap:8px}.ib{width:40px}
- .hero .ph{position:relative;width:100%;height:260px;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
- .hero .wrap{min-height:0;padding-top:4px;padding-bottom:64px}
  .cats{gap:10px}
  .grid{gap:12px}
  .prod .pb{padding:10px}
- .ev .ph{width:100%;opacity:.35}
  .ev .in{padding:24px}
  .ben{grid-template-columns:minmax(0,1fr)}
  .ben div{justify-content:flex-start;border-left:0!important}
@@ -250,6 +250,14 @@ footer .logo{color:#e6d7c6}footer .logo b{color:#fff}
  .pd h2{font-size:30px}
  .mb{max-height:88vh}
  .toast{bottom:80px;max-width:90vw;text-align:center}
+}
+@media(max-width:380px){
+ .logo b{font-size:16px;letter-spacing:.08em}.logo svg{width:28px}.logo{gap:6px}
+ .ib{width:36px}.ib svg.i{width:22px;height:22px}
+ .hd{gap:4px}
+ .wrap{padding:0 12px}
+ .cats,.grid{gap:8px}
+ .prod h3{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -509,7 +517,7 @@ function card(p){
  return `<article class="prod"><button class="pi" data-open="${p.id}" aria-label="Ver ${esc(p.n)}"><img src="${p.img}" alt="${esc(p.n)}" class="${p.ct?'ct':''}" loading="lazy"></button>
  <button class="fav ${favs.includes(p.id)?'on':''}" data-fav="${p.id}" aria-label="Favoritar">${ico('heart')}</button>
  <div class="pb"><h3 data-open="${p.id}">${esc(p.n)}</h3><small>${esc(p.s)}</small><div class="pr">${brl(p.p)}</div>
- <button class="btn sq" data-add="${p.id}">${ico('cart')} Adicionar<span class="lg"> ao carrinho</span></button></div></article>`;
+ <button class="btn sq" data-add="${p.id}">${ico('cart')} <span>Adicionar<span class="lg"> ao carrinho</span></span></button></div></article>`;
 }
 function renderGrids(){
  const f=g=>g.map(card).join('');
