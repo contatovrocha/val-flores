@@ -50,6 +50,8 @@ nav a.on{border-color:var(--green);font-weight:500}
 .ib svg.i{width:24px;height:24px}
 .badge{position:absolute;top:4px;right:2px;background:var(--green);color:var(--on-green);font-size:11px;font-weight:600;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
 .burger{display:none}
+body.nav-open header{z-index:66}
+.navx{display:none}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 26px;border-radius:999px;border:1px solid var(--green);background:var(--green);color:var(--on-green);font-weight:500;font-size:15px;text-decoration:none}
@@ -206,6 +208,8 @@ footer .logo{color:#e6d7c6}footer .logo b{color:#fff}
  nav a,.dd>button{padding:14px 0;border-bottom:1px solid var(--line);width:100%}
  .menu{position:static;box-shadow:none;border:0;padding:0 0 0 12px}
  .burger{display:grid}
+ .navx{display:grid;position:absolute;top:16px;right:12px}
+ nav{overflow-y:auto}
  .hd{gap:8px}.acts{margin-left:auto}
  .cats{grid-template-columns:repeat(3,minmax(0,1fr))}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -230,6 +234,22 @@ footer .logo{color:#e6d7c6}footer .logo b{color:#fff}
  .fgrid{grid-template-columns:1fr}
  .top span.sep{display:none}
  .br{display:none}
+ .lg{display:none}
+ .btn.sq{gap:6px;padding:0 8px}
+ .cat svg.i{display:none}
+ .cat{font-size:12px;padding:6px 6px 10px}
+ .ev{margin-top:36px}
+ .ben{padding-top:28px}
+ .wa{width:52px;height:52px;right:14px;bottom:14px}
+ .wa svg{width:27px;height:27px}
+ .sh{margin-bottom:16px}
+ .page{padding-top:32px}
+ .box{padding:18px}
+ .nav2 .btn{flex:1}
+ .pd .tx{padding:22px 18px}
+ .pd h2{font-size:30px}
+ .mb{max-height:88vh}
+ .toast{bottom:80px;max-width:90vw;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -260,6 +280,7 @@ footer .logo{color:#e6d7c6}footer .logo b{color:#fff}
   <button class="ib burger" id="burger" aria-label="Abrir menu"><svg class="i"><use href="#i-menu"/></svg></button>
   <a class="logo" href="#inicio" aria-label="Val Flores, início"><svg><use href="#logo"/></svg><b>VAL FLORES</b></a>
   <nav id="nav">
+   <button class="ib navx" data-close aria-label="Fechar menu"><svg class="i"><use href="#i-x"/></svg></button>
    <a href="#inicio" data-v="inicio">Início</a>
    <div class="dd" id="dd"><button id="ddb" aria-expanded="false">Produtos <svg class="i"><use href="#i-down"/></svg></button>
     <div class="menu" id="ddm"></div></div>
@@ -488,7 +509,7 @@ function card(p){
  return `<article class="prod"><button class="pi" data-open="${p.id}" aria-label="Ver ${esc(p.n)}"><img src="${p.img}" alt="${esc(p.n)}" class="${p.ct?'ct':''}" loading="lazy"></button>
  <button class="fav ${favs.includes(p.id)?'on':''}" data-fav="${p.id}" aria-label="Favoritar">${ico('heart')}</button>
  <div class="pb"><h3 data-open="${p.id}">${esc(p.n)}</h3><small>${esc(p.s)}</small><div class="pr">${brl(p.p)}</div>
- <button class="btn sq" data-add="${p.id}">${ico('cart')} Adicionar ao carrinho</button></div></article>`;
+ <button class="btn sq" data-add="${p.id}">${ico('cart')} Adicionar<span class="lg"> ao carrinho</span></button></div></article>`;
 }
 function renderGrids(){
  const f=g=>g.map(card).join('');
@@ -524,7 +545,7 @@ const add=(id,q=1)=>{cart[id]=(cart[id]||0)+q;renderCart();toast('Adicionado ao 
 
 /* overlays */
 const openDrawer=()=>{$('drawer').classList.add('on');$('scrim').classList.add('on')};
-function closeAll(){['drawer','scrim','modal','nav'].forEach(i=>$(i).classList.remove('on'));$('dd').classList.remove('open')}
+function closeAll(){['drawer','scrim','modal','nav'].forEach(i=>$(i).classList.remove('on'));$('dd').classList.remove('open');document.body.classList.remove('nav-open')}
 function modal(html){$('mbody').innerHTML=`<button class="ib x" data-close aria-label="Fechar">${ico('x')}</button>`+html;$('modal').classList.add('on');$('scrim').classList.add('on')}
 function product(id){const p=P.find(x=>x.id===id);modal(`<div class="pd"><div class="img"><img src="${p.img}" class="${p.ct?'ct':''}" alt="${esc(p.n)}"></div><div class="tx"><p class="kick" style="margin:0">${esc(CATS.find(c=>c.k===p.c).n.toUpperCase())}</p><h2>${esc(p.n)}</h2><p style="margin:0;color:var(--mute)">${esc(p.d)}</p><div class="pr">${brl(p.p)}</div>
  <div class="qty" style="align-self:flex-start"><button id="mq-" aria-label="Diminuir">−</button><span id="mq">1</span><button id="mq+" aria-label="Aumentar">+</button></div>
@@ -600,7 +621,8 @@ $('bCart').onclick=openDrawer;$('bSearch').onclick=search;$('bUser').onclick=acc
 $('scrim').onclick=closeAll;$('modal').onclick=e=>{if(e.target.id==='modal')closeAll()};
 $('ddb').onclick=e=>{e.stopPropagation();const o=$('dd').classList.toggle('open');$('ddb').setAttribute('aria-expanded',o)};
 document.addEventListener('click',e=>{if(!e.target.closest('#dd'))$('dd').classList.remove('open')},true);
-$('burger').onclick=()=>{$('nav').classList.add('on');$('scrim').classList.add('on')};
+$('burger').onclick=()=>{$('nav').classList.add('on');$('scrim').classList.add('on');document.body.classList.add('nav-open')};
+$('nav').addEventListener('click',e=>{if(e.target.closest('a'))closeAll()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 
 renderGrids();renderCart();route();
